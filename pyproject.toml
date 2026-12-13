@@ -1,0 +1,46 @@
+[build-system]
+requires = ["maturin>=1.7,<2.0"]
+build-backend = "maturin"
+
+[project]
+name = "mistune-rs"
+version = "0.1.0"
+description = "Fast, O(n), DoS/XSS-hardened Rust drop-in replacement for mistune v3 with GIL-released Rayon batch rendering"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Brixton Pham", email = "117471232+brixtonpham@users.noreply.github.com" },
+]
+keywords = ["markdown", "mistune", "commonmark", "gfm", "rust", "pyo3", "rayon"]
+requires-python = ">=3.9"
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Rust",
+    "Topic :: Text Processing :: Markup :: Markdown",
+]
+
+[project.urls]
+Homepage = "https://github.com/brixtonpham/mistune-rs"
+Repository = "https://github.com/brixtonpham/mistune-rs"
+Issues = "https://github.com/brixtonpham/mistune-rs/issues"
+
+[tool.maturin]
+python-source = "python"
+module-name = "mistune_rs._core"
+features = ["extension-module"]
+strip = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100

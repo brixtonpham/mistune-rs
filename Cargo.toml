@@ -1,0 +1,31 @@
+[package]
+name = "mistune-rs"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.85"
+description = "Fast, O(n), DoS/XSS-hardened Rust drop-in replacement for Python's mistune v3 with Rayon batch rendering"
+license = "MIT"
+readme = "README.md"
+repository = "https://github.com/brixtonpham/mistune-rs"
+keywords = ["markdown", "mistune", "commonmark", "pyo3", "python"]
+categories = ["parsing", "text-processing"]
+
+[lib]
+name = "mistune_rs"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+pulldown-cmark = { version = "0.13", default-features = false }
+pyo3 = { version = "0.30", optional = true, features = ["abi3-py39"] }
+rayon = "1.10"
+
+[features]
+default = []
+python = ["dep:pyo3"]
+extension-module = ["python", "pyo3/extension-module"]
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = 3
+strip = "symbols"
